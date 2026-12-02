@@ -125,7 +125,7 @@ th{color:var(--mute);font-weight:800}td.n{text-align:right;white-space:nowrap}
     </div>
   </div>
 </header>
-<p class="demo-note">Generic demo by RHKLytics for UAE pet groomers. "Pawfect" is a sample brand: prices, pets and bookings are sample data, payments are in test mode, and everything is saved in this browser only.</p>
+<p class="demo-note">Generic demo by RHKLytics for UAE pet groomers. "Pawfect" is a sample brand: prices, pets and bookings are sample data, payments are in test mode, and everything is saved in this browser only. This demo replies in English; the live version also replies in Arabic.</p>
 
 <main>
 <section id="viewC">
@@ -388,6 +388,7 @@ function extract(t){const s=t.toLowerCase(),got=[];
   const ph=t.match(/(\+?971|0)\s?5\d[\d\s-]{6,}/);if(ph&&current==='contact'){order.phone=ph[0].trim();got.push('your number')}
   return got}
 function onText(t){me(t);const s=t.toLowerCase();
+  if(/[\u0600-\u06FF]/.test(t)){bot('<p dir="rtl" lang="ar">أهلاً وسهلاً! في النسخة الفعلية يرد المساعد بالعربية بالكامل. هذا العرض التجريبي يعمل بالإنجليزية فقط، يرجى اختيار أحد الخيارات أدناه.</p><p>Welcome! In the live version the assistant replies fully in Arabic. This demo runs in English only, so please pick an option below.</p>');if(mode==="order"&&current)ASK[current]();else greetChips();return}
   if(mode==='track'&&!/^(new|book)/.test(s)){track(t);return}
   if((/\b(track|status|where is|eta|my booking|running late)\b|paw-\d/.test(s)||(/^\+?[\d\s-]{9,}$/.test(t.trim())&&mode!=='order'))&&current!=='contact'){startTrack(t);return}
   if(/(how much|price|cost|rates?\b)/.test(s)){priceList();if(mode==='order')ASK[current]();return}
