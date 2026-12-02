@@ -129,7 +129,7 @@ th{color:var(--mute);font-weight:700}td.n{text-align:right;white-space:nowrap}
     </div>
   </div>
 </header>
-<p class="demo-note">Generic demo by RHKLytics for UAE garages. "Pitstop Auto Care" is a sample brand: prices, bookings and payments are sample data in test mode, saved in this browser only.</p>
+<p class="demo-note">Generic demo by RHKLytics for UAE garages. "Pitstop Auto Care" is a sample brand: prices, bookings and payments are sample data in test mode, saved in this browser only. This demo replies in English; the live version also replies in Arabic.</p>
 
 <main>
 <section id="viewC">
@@ -403,6 +403,7 @@ function extract(t){const s=t.toLowerCase(),got=[];
   const nm=t.match(/(?:my name is|i am|i'm|this is)\s+([A-Za-z][A-Za-z'-]+(?:\s+[A-Za-z][A-Za-z'-]+)?)/i);if(nm&&!/\d/.test(nm[1])){order.name=nm[1];got.push('your name')}
   return got}
 function onText(t){me(t);const s=t.toLowerCase();
+  if(/[\u0600-\u06FF]/.test(t)){bot('<p dir="rtl" lang="ar">أهلاً وسهلاً! في النسخة الفعلية يرد المساعد بالعربية بالكامل. هذا العرض التجريبي يعمل بالإنجليزية فقط، يرجى اختيار أحد الخيارات أدناه.</p><p>Welcome! In the live version the assistant replies fully in Arabic. This demo runs in English only, so please pick an option below.</p>');if(mode==="order"&&current)ASK[current]();else greetChips();return}
   if(mode==='track'&&!/^(new|book)/.test(s)){track(t);return}
   if(/\b(track|status|where is my car|my booking|my car ready)\b|pit-\d/.test(s)&&!order.service){startTrack(t);return}
   if(/(how much|price|cost|quote|rates?\b)/.test(s)){
