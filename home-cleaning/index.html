@@ -130,7 +130,7 @@ th{color:var(--mute);font-weight:800}td.n{text-align:right;white-space:nowrap}
     </div>
   </div>
 </header>
-<p class="demo-note">Generic demo by RHKLytics for UAE cleaning companies. "Sparkle Home" is a sample brand: cleaners, prices and bookings are sample data, card payments are in test mode, and everything is saved in this browser only.</p>
+<p class="demo-note">Generic demo by RHKLytics for UAE cleaning companies. "Sparkle Home" is a sample brand: cleaners, prices and bookings are sample data, card payments are in test mode, and everything is saved in this browser only. This demo replies in English; the live version also replies in Arabic.</p>
 
 <main>
 <section id="viewC">
@@ -413,6 +413,7 @@ function extract(t){const s=t.toLowerCase(),got=[];
   const dt=parseDate(s);if(dt&&order.date!==ymd(dt)&&order.service&&(order.size||order.hours)){if(trySetDate(ymd(dt)))got.push(dlabel(ymd(dt)))}else if(dt&&!order.date)order._date=ymd(dt);
   return got}
 function onText(t){me(t);const s=t.toLowerCase();
+  if(/[\u0600-\u06FF]/.test(t)){bot('<p dir="rtl" lang="ar">أهلاً وسهلاً! في النسخة الفعلية يرد المساعد بالعربية بالكامل. هذا العرض التجريبي يعمل بالإنجليزية فقط، يرجى اختيار أحد الخيارات أدناه.</p><p>Welcome! In the live version the assistant replies fully in Arabic. This demo runs in English only, so please pick an option below.</p>');if(mode==="order"&&current)ASK[current]();else greetChips();return}
   if(mode==='track'&&!/^(new|book)/.test(s)){track(t);return}
   if(/\b(track|status|my booking|my clean)\b|spk-\d/.test(s)&&current!=='contact'){startTrack(t);return}
   if(/(how much|price|cost|rates?\b)/.test(s)&&!(order.service&&quote(order))){priceList();if(mode==='order')ASK[current]();return}
